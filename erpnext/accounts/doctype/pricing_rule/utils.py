@@ -612,7 +612,7 @@ def get_qty_and_rate_for_mixed_conditions(doc, pr_doc, args):
 			if (row.get(apply_on) or args.get(apply_on)) not in items: continue
 
 			if pr_doc.mixed_conditions:
-				amt = args.get('qty') * args.get("price_list_rate")
+				amt = flt(args.get('qty')) * flt(args.get("price_list_rate") or args.get("rate"))
 				if args.get("item_code") != row.get("item_code"):
 					amt = flt(row.get('qty')) * flt(row.get("price_list_rate") or args.get("rate"))
 
